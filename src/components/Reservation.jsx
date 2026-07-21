@@ -31,7 +31,7 @@ export default function Reservation() {
       `Guests: ${form.guests}`,
       form.notes ? `Notes: ${form.notes}` : null,
       '',
-      'Sent from the Khan Baba website 🍽️',
+      'Sent from the Arabesq website 🍽️',
     ]
       .filter(Boolean)
       .join('\n')
@@ -113,8 +113,8 @@ export default function Reservation() {
       <style>{`
         .r-input{width:100%;border-radius:0.9rem;border:1px solid rgba(245,236,215,0.15);background:rgba(6,18,15,0.55);padding:0.7rem 0.9rem;color:#f5ecd7;font-size:0.95rem;outline:none;transition:border-color .2s}
         .r-input::placeholder{color:rgba(245,236,215,0.35)}
-        .r-input:focus{border-color:#d4af37}
-        .r-input option{background:#0a2622}
+        .r-input:focus{border-color:#C79A3E}
+        .r-input option{background:#1C140D}
       `}</style>
     </section>
   )

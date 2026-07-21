@@ -16,7 +16,7 @@ export default function Gallery() {
   return (
     <section id="gallery" className="relative py-20 sm:py-28">
       <div className="max-site container-px">
-        <SectionTitle kicker="Feast your eyes" title="From Our Kitchen" blurb="Charcoal, spice and colour — a glimpse of what lands on your table." />
+        <SectionTitle kicker="Feast your eyes" title="From Our Kitchen" blurb="Charcoal, spice and Arabian colour — a glimpse of what lands on your table." />
 
         <div className="mt-12 grid auto-rows-[180px] grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {GALLERY.map((g, i) => (

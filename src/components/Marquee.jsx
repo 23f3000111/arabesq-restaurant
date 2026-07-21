@@ -1,11 +1,11 @@
 const ITEMS = [
   '100% Halal',
-  'Charcoal BBQ',
-  'Freshly Baked Tandoor Breads',
-  'Authentic Spices',
-  'Dum Biryani',
-  'Slow-Cooked Nihari',
-  'Glo Damansara · TTDI',
+  'Charcoal Mashawi',
+  'Freshly Baked Arabic Bread',
+  'Authentic Arabian Spices',
+  'Lamb Mandi',
+  'Fresh Shawarma & Mezze',
+  'Seksyen 7 · Shah Alam',
 ]
 
 function Row() {

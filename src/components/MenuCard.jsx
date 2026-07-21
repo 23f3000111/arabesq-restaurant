@@ -4,7 +4,7 @@ import { Plus, Check, Flame, Leaf } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
 import { TAG_META } from '../data/menu.js'
 import { BRAND } from '../data/info.js'
-import { KBMark } from './ui/Ornaments.jsx'
+import { ARMark } from './ui/Ornaments.jsx'
 
 function Badge({ tag }) {
   const meta = TAG_META[tag]
@@ -57,7 +57,7 @@ export default function MenuCard({ item }) {
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.18),transparent_60%)] text-gold/30">
-            <KBMark size={64} />
+            <ARMark size={64} />
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep/80 via-transparent to-transparent" />

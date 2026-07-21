@@ -1,4 +1,4 @@
-// Shared gold ornamental SVGs — the Mughal-arch signature motif.
+// Shared gold ornamental SVGs — the arabesque 8-point-star signature motif.
 
 export function OrnamentDivider({ className = '' }) {
   return (
@@ -16,7 +16,7 @@ export function OrnamentDivider({ className = '' }) {
   )
 }
 
-// Pointed Mughal arch outline — used as a frame around imagery / the loader.
+// Pointed arch outline — used as a frame around imagery / the loader.
 export function ArchOutline({ className = '', strokeWidth = 1.5 }) {
   return (
     <svg
@@ -59,23 +59,16 @@ export function CornerFlourish({ className = '' }) {
   )
 }
 
-// Small KB monogram drawn in gold (used in loader / bot avatar / footer).
-export function KBMark({ className = '', size = 40 }) {
+// Arabesque 8-pointed star mark drawn in gold (used in loader / bot avatar / footer).
+export function ARMark({ className = '', size = 40 }) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
       <path d="M32 3l27 15.5v27L32 61 5 45.5v-27z" stroke="currentColor" strokeWidth="2" />
       <path d="M32 12l19 11v18L32 52 13 41V23z" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-      <text
-        x="32"
-        y="40"
-        textAnchor="middle"
-        fontFamily="Cinzel, serif"
-        fontWeight="800"
-        fontSize="22"
-        fill="currentColor"
-      >
-        KB
-      </text>
+      <g fill="currentColor">
+        <path d="M32 4 L39 18 L54 18 L44 30 L50 46 L32 38 L14 46 L20 30 L10 18 L25 18 Z" />
+        <rect x="24" y="24" width="16" height="16" transform="rotate(45 32 32)" />
+      </g>
     </svg>
   )
 }

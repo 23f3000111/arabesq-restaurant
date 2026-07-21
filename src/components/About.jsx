@@ -38,7 +38,7 @@ export default function About() {
             <span className="leading-tight">
               Est.
               <br />
-              KL
+              Shah Alam
             </span>
           </div>
         </motion.div>
@@ -48,7 +48,7 @@ export default function About() {
           <SectionTitle
             align="left"
             kicker="Our story"
-            title="A 100% Original Taste of Pakistan"
+            title="A True Taste of Arabia"
           />
           <motion.p
             initial={{ opacity: 0, y: 16 }}

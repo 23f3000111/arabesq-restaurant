@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, useState, us
 import { BRAND } from '../data/info.js'
 
 const CartContext = createContext(null)
-const STORAGE_KEY = 'khanbaba.cart.v1'
+const STORAGE_KEY = 'arabesq.cart.v1'
 
 function keyFor(id, variant) {
   return variant ? `${id}::${variant}` : id
@@ -114,7 +114,7 @@ export function buildOrderWhatsAppUrl({ lines, subtotal, details }) {
   const fulfilment =
     details.mode === 'delivery'
       ? `Delivery to: ${details.address || '(address to confirm)'}`
-      : 'Pickup at Glo Damansara, TTDI'
+      : 'Pickup at Seksyen 7, Shah Alam'
 
   const msg = [
     `*New order — ${BRAND.name}*`,
@@ -128,7 +128,7 @@ export function buildOrderWhatsAppUrl({ lines, subtotal, details }) {
     fulfilment,
     details.notes ? `Notes: ${details.notes}` : null,
     '',
-    'Sent from the Khan Baba website 🍽️',
+    'Sent from the Arabesq website 🍽️',
   ]
     .filter((x) => x !== null)
     .join('\n')

@@ -15,7 +15,7 @@ function WAGlyph({ size = 26 }) {
 const FLOW = {
   start: {
     bot: [
-      'Assalamu alaikum! 👋 Welcome to Khan Baba — 100% original Pakistani cuisine in KL.',
+      'Assalamu alaikum! 👋 Welcome to Arabesq — authentic Arabian cuisine in Shah Alam.',
       'How can I help you today?',
     ],
     options: [
@@ -40,7 +40,7 @@ const FLOW = {
   popular: {
     bot: [
       'Our bestsellers 🌟',
-      '• Khan Baba BBQ Platter — RM159\n• Lamb Chops — RM51\n• Butter Chicken — RM26\n• Beef Nihari — RM33\n• Chicken Biryani — RM18',
+      '• Lamb Mandi — RM45\n• Mixed Grill Platter — RM89\n• Chicken Shawarma Wrap — RM12\n• Hummus — RM12\n• Kunafa — RM16',
     ],
     options: [
       { label: 'Take me to the menu', act: 'scroll:#menu' },
@@ -67,8 +67,8 @@ const FLOW = {
   },
   location: {
     bot: [
-      '📍 We’re at 3-G, Glo Damansara, TTDI, 60000 Kuala Lumpur.',
-      '🕚 Open daily 11:00 AM – 11:00 PM (later on weekends).\n☎ +60 17-673 9409',
+      '📍 We\'re at Jalan Kristal, Seksyen 7, Shah Alam, Selangor.',
+      '🕚 Open daily 11:00 AM – 12:00 AM.\n☎ +60 XX-XXX XXXX',
     ],
     options: [
       { label: 'Open in Maps', act: 'maps', next: 'more' },
@@ -190,7 +190,7 @@ export default function WhatsAppBot() {
               onClick={toggle}
               className="max-w-[210px] rounded-2xl rounded-br-sm bg-white px-4 py-2.5 text-left text-sm text-emerald-deep shadow-card"
             >
-              <span className="font-600">Khan Baba</span> · Hungry? Tap to order or ask us anything 🍽️
+              <span className="font-600">Arabesq</span> · Hungry? Tap to order or ask us anything 🍽️
             </motion.button>
           )}
         </AnimatePresence>
@@ -198,7 +198,7 @@ export default function WhatsAppBot() {
         <motion.button
           onClick={toggle}
           whileTap={{ scale: 0.9 }}
-          aria-label="Open Khan Baba chat"
+          aria-label="Open Arabesq chat"
           className="relative grid h-16 w-16 place-items-center rounded-full text-white shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)]"
           style={{ background: 'linear-gradient(145deg,#25D366,#128C7E)' }}
         >
@@ -229,7 +229,7 @@ export default function WhatsAppBot() {
             transition={{ type: 'spring', stiffness: 320, damping: 30 }}
             className="fixed bottom-24 right-3 z-[60] flex h-[560px] max-h-[78vh] w-[calc(100vw-1.5rem)] max-w-[380px] flex-col overflow-hidden rounded-3xl border border-black/10 shadow-card sm:right-5"
             role="dialog"
-            aria-label="Khan Baba chat"
+            aria-label="Arabesq chat"
           >
             {/* header */}
             <div className="flex items-center gap-3 px-4 py-3 text-white" style={{ background: 'linear-gradient(145deg,#128C7E,#075E54)' }}>
@@ -238,7 +238,7 @@ export default function WhatsAppBot() {
                 <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#075E54] bg-[#25D366]" />
               </div>
               <div className="flex-1 leading-tight">
-                <p className="font-600">Khan Baba Restaurant</p>
+                <p className="font-600">Arabesq Restaurant</p>
                 <p className="text-xs text-white/75">Typically replies instantly</p>
               </div>
               <button onClick={toggle} aria-label="Close chat" className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/15">

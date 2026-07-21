@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, Menu as MenuIcon, X, Repeat } from 'lucide-react'
+import { ShoppingBag, Menu as MenuIcon, X } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
 
 const LINKS = [
@@ -42,13 +42,13 @@ export default function Navbar() {
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3">
           <img
             src="/images/logo.jpg"
-            alt="Khan Baba logo"
+            alt="Arabesq logo"
             className="h-11 w-11 rounded-full border border-gold/40 object-cover shadow-gold-lg"
           />
           <span className="text-left leading-none">
-            <span className="block font-display text-lg font-700 tracking-[0.22em] text-gold-grad">KHAN BABA</span>
+            <span className="block font-display text-lg font-700 tracking-[0.22em] text-gold-grad">ARABESQ</span>
             <span className="block font-sans text-[0.55rem] uppercase tracking-[0.4em] text-cream/60">
-              Pakistani Cuisine
+              Restaurant & Catering
             </span>
           </span>
         </button>
@@ -69,13 +69,6 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <a
-            href="/ember.html"
-            title="Switch to the Ember & Smoke concept"
-            className="hidden items-center gap-1.5 rounded-full border border-gold/40 px-3 py-2 font-sans text-xs font-500 uppercase tracking-wider text-cream/80 transition-colors hover:border-gold hover:text-gold sm:flex"
-          >
-            <Repeat size={14} /> Concept II
-          </a>
           <button
             onClick={openCart}
             aria-label={`Open cart, ${count} items`}

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { KBMark } from './ui/Ornaments.jsx'
+import { ARMark } from './ui/Ornaments.jsx'
 
 const ease = [0.76, 0, 0.24, 1]
 
@@ -37,7 +37,7 @@ export default function Loader() {
           transition={{ duration: 0.9, ease }}
           className="text-gold"
         >
-          <KBMark size={76} />
+          <ARMark size={76} />
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -46,10 +46,10 @@ export default function Loader() {
           className="text-center"
         >
           <h1 className="font-display text-3xl font-800 tracking-[0.3em] text-gold-shimmer sm:text-4xl">
-            KHAN BABA
+            ARABESQ
           </h1>
           <p className="mt-1 font-sans text-[0.6rem] uppercase tracking-[0.55em] text-cream/70 sm:text-xs">
-            Pakistani Cuisine
+            Restaurant & Catering
           </p>
         </motion.div>
         <motion.div

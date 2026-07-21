@@ -25,10 +25,10 @@ export default function Deals() {
           <div className="relative grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
               <p className="eyebrow flex items-center gap-2">
-                <Sparkles size={18} /> Weekday treat
+                <Sparkles size={18} /> Feasts & catering
               </p>
               <h3 className="mt-2 font-display text-3xl font-800 leading-tight text-cream sm:text-4xl">
-                Set Lunch at just{' '}
+                Family Feast from{' '}
                 <span className="text-gold-shimmer">
                   {BRAND.currency}
                   {SET_LUNCH.price.toFixed(2)}
@@ -51,10 +51,10 @@ export default function Deals() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <button onClick={() => scrollTo('#menu')} className="btn-gold">
-                  Order the Set Lunch
+                  Order the Feast
                 </button>
                 <button onClick={() => scrollTo('#reserve')} className="btn-ghost">
-                  Reserve for Lunch
+                  Enquire Catering
                 </button>
               </div>
             </div>
@@ -65,10 +65,10 @@ export default function Deals() {
                 <img src="/images/479720624_567136962948146_2279499599582474830_n.jpg" alt="Charcoal-grilled chicken, part of the Arabesq Family Feast" className="h-64 w-full object-cover lg:h-72" />
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6">
-                  <p className="font-script text-xl italic text-gold">also this season</p>
-                  <p className="font-display text-2xl font-700 text-cream">Ramadan Iftar Menu</p>
+                  <p className="font-script text-xl italic text-gold">for your events</p>
+                  <p className="font-display text-2xl font-700 text-cream">Arabesq Catering</p>
                   <p className="mt-1 text-sm text-cream/75">
-                    Special platters, BBQ, dates & desserts — available through the holy month.
+                    Weddings, kenduri & corporate events — full Arabian spreads delivered and set up.
                   </p>
                 </div>
               </div>

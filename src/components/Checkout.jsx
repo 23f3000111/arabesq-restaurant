@@ -72,7 +72,7 @@ export default function Checkout() {
                 {/* fulfilment toggle */}
                 <div className="mt-6 grid grid-cols-2 gap-3">
                   {[
-                    { id: 'pickup', label: 'Pickup', Icon: Store, hint: 'Glo Damansara' },
+                    { id: 'pickup', label: 'Pickup', Icon: Store, hint: 'Seksyen 7, Shah Alam' },
                     { id: 'delivery', label: 'Delivery', Icon: Bike, hint: 'To your door' },
                   ].map(({ id, label, Icon, hint }) => (
                     <button
@@ -94,22 +94,22 @@ export default function Checkout() {
                 {/* fields */}
                 <div className="mt-5 space-y-4">
                   <Field label="Name" error={errors.name}>
-                    <input value={form.name} onChange={set('name')} placeholder="Your name" className="kb-input" />
+                    <input value={form.name} onChange={set('name')} placeholder="Your name" className="ar-input" />
                   </Field>
                   <Field label="Phone" error={errors.phone}>
-                    <input value={form.phone} onChange={set('phone')} placeholder="+60 1X-XXX XXXX" className="kb-input" inputMode="tel" />
+                    <input value={form.phone} onChange={set('phone')} placeholder="+60 1X-XXX XXXX" className="ar-input" inputMode="tel" />
                   </Field>
                   <AnimatePresence>
                     {form.mode === 'delivery' && (
                       <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                         <Field label="Delivery address" error={errors.address}>
-                          <input value={form.address} onChange={set('address')} placeholder="Street, unit, area" className="kb-input" />
+                          <input value={form.address} onChange={set('address')} placeholder="Street, unit, area" className="ar-input" />
                         </Field>
                       </motion.div>
                     )}
                   </AnimatePresence>
                   <Field label="Notes (optional)">
-                    <textarea value={form.notes} onChange={set('notes')} rows={2} placeholder="Spice level, allergies, no onions…" className="kb-input resize-none" />
+                    <textarea value={form.notes} onChange={set('notes')} rows={2} placeholder="Spice level, allergies, no onions…" className="ar-input resize-none" />
                   </Field>
                 </div>
 
@@ -141,7 +141,7 @@ export default function Checkout() {
                 <h2 className="mt-5 font-display text-2xl font-700 text-cream">Order on its way to us!</h2>
                 <p className="mx-auto mt-2 max-w-sm text-sm text-cream/65">
                   We’ve opened WhatsApp with your order details. Send the message and we’ll confirm your{' '}
-                  {form.mode} right away. Shukriya for choosing Khan Baba!
+                  {form.mode} right away. Shukran for choosing Arabesq!
                 </p>
                 <button onClick={finish} className="btn-gold mt-6">
                   Done
@@ -151,9 +151,9 @@ export default function Checkout() {
           </motion.div>
 
           <style>{`
-            .kb-input{width:100%;border-radius:0.9rem;border:1px solid rgba(245,236,215,0.15);background:rgba(6,18,15,0.6);padding:0.7rem 0.9rem;color:#f5ecd7;font-size:0.95rem;outline:none;transition:border-color .2s}
-            .kb-input::placeholder{color:rgba(245,236,215,0.35)}
-            .kb-input:focus{border-color:#d4af37}
+            .ar-input{width:100%;border-radius:0.9rem;border:1px solid rgba(245,236,215,0.15);background:rgba(6,18,15,0.6);padding:0.7rem 0.9rem;color:#f5ecd7;font-size:0.95rem;outline:none;transition:border-color .2s}
+            .ar-input::placeholder{color:rgba(245,236,215,0.35)}
+            .ar-input:focus{border-color:#C79A3E}
           `}</style>
         </div>
       )}

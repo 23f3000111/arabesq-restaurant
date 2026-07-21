@@ -7,7 +7,7 @@ export default function LocationContact() {
   return (
     <section id="visit" className="relative py-20 sm:py-28">
       <div className="max-site container-px">
-        <SectionTitle kicker="Come say salaam" title="Find Us in Kuala Lumpur" blurb="Dine in at Glo Damansara, or order in — we’re open late, every day." />
+        <SectionTitle kicker="Come say salaam" title="Find Us in Shah Alam" blurb="Dine in at Seksyen 7, Shah Alam, or order in — we’re open late, every day." />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.15fr]">
           {/* details */}
@@ -66,7 +66,7 @@ export default function LocationContact() {
           >
             <iframe
               src={BRAND.mapsEmbed}
-              title="Khan Baba Restaurant location on Google Maps"
+              title="Arabesq Restaurant location on Google Maps"
               className="h-[300px] w-full sm:h-[460px]"
               style={{ border: 0, filter: 'saturate(1.1)' }}
               allowFullScreen

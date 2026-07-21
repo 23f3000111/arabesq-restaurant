@@ -22,15 +22,15 @@ export default function Footer() {
           {/* brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3">
-              <img src="/images/logo.jpg" alt="Khan Baba logo" className="h-12 w-12 rounded-full border border-gold/40 object-cover" />
+              <img src="/images/logo.jpg" alt="Arabesq logo" className="h-12 w-12 rounded-full border border-gold/40 object-cover" />
               <span className="leading-none">
-                <span className="block font-display text-lg font-700 tracking-[0.2em] text-gold-grad">KHAN BABA</span>
-                <span className="block text-[0.55rem] uppercase tracking-[0.4em] text-cream/60">Pakistani Cuisine</span>
+                <span className="block font-display text-lg font-700 tracking-[0.2em] text-gold-grad">ARABESQ</span>
+                <span className="block text-[0.55rem] uppercase tracking-[0.4em] text-cream/60">Restaurant & Catering</span>
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/60">
-              100% original Pakistani cuisine in the heart of Kuala Lumpur — charcoal BBQ, slow-cooked
-              curries & freshly baked breads.
+              Authentic Arabic & Middle-Eastern cuisine in Shah Alam — mandi, charcoal mashawi,
+              shawarma & freshly baked breads.
             </p>
           </div>
 
@@ -84,8 +84,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/10 py-6 text-xs text-cream/45 sm:flex-row">
-          <p>© {new Date().getFullYear()} Khan Baba Pakistani Cuisine. All rights reserved.</p>
-          <p>Crafted with care · Halal · Kuala Lumpur, Malaysia</p>
+          <p>© {new Date().getFullYear()} Arabesq Restaurant & Catering. All rights reserved.</p>
+          <p>Crafted with care · Halal · Shah Alam, Malaysia</p>
         </div>
       </div>
     </footer>

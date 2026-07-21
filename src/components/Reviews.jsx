@@ -28,7 +28,7 @@ export default function Reviews() {
     <section id="reviews" className="relative py-20 sm:py-28">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/5 blur-[120px]" />
       <div className="max-site container-px relative">
-        <SectionTitle kicker="Loved in KL" title="Guests Who Keep Coming Back" />
+        <SectionTitle kicker="Loved in Shah Alam" title="Guests Who Keep Coming Back" />
 
         <div className="relative mx-auto mt-12 max-w-3xl">
           <Quote className="mx-auto mb-4 text-gold/40" size={48} />

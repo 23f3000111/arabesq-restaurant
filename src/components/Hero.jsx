@@ -17,7 +17,7 @@ export default function Hero() {
       {/* SVG arch clip definition */}
       <svg className="absolute h-0 w-0" aria-hidden="true">
         <defs>
-          <clipPath id="mughalArch" clipPathUnits="objectBoundingBox">
+          <clipPath id="arabesqArch" clipPathUnits="objectBoundingBox">
             <path d="M0,1 L0,0.5 Q0,0.08 0.5,0 Q1,0.08 1,0.5 L1,1 Z" />
           </clipPath>
         </defs>
@@ -36,7 +36,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.5 }}
             className="eyebrow"
           >
-            Authentic since the first flame
+            Authentic Arabian flavours
           </motion.p>
 
           <motion.h1
@@ -46,8 +46,8 @@ export default function Hero() {
             className="mt-3 font-display text-[2.6rem] font-800 leading-[1.05] text-cream sm:text-6xl lg:text-[4.2rem]"
           >
             The Soul of
-            <span className="block text-gold-shimmer">Pakistani Cuisine</span>
-            <span className="block text-cream/90">in Kuala Lumpur</span>
+            <span className="block text-gold-shimmer">Arabian Cuisine</span>
+            <span className="block text-cream/90">in Shah Alam</span>
           </motion.h1>
 
           <motion.p
@@ -56,8 +56,8 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.75 }}
             className="mt-6 max-w-xl font-sans text-base leading-relaxed text-cream/75 sm:text-lg"
           >
-            100% original recipes, traditional spices and Arabic bread baked fresh — from
-            charcoal-kissed mashawi to slow-simmered lamb haneeth. Order online or book your table.
+            Fragrant mandi, charcoal-grilled mashawi, fresh shawarma and mezze — the true taste of
+            the Middle East. Order online, dine in, or book us for catering.
           </motion.p>
 
           <motion.div
@@ -81,10 +81,10 @@ export default function Hero() {
             className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-cream/70"
           >
             <span className="flex items-center gap-2">
-              <Flame size={16} className="text-saffron" /> 100% Halal · Charcoal BBQ
+              <Flame size={16} className="text-saffron" /> 100% Halal · Charcoal Grill
             </span>
             <span className="flex items-center gap-2">
-              <MapPin size={16} className="text-gold" /> Glo Damansara, TTDI
+              <MapPin size={16} className="text-gold" /> Seksyen 7, Shah Alam
             </span>
             <span className="flex items-center gap-2">
               <span className="flex text-gold">
@@ -92,7 +92,7 @@ export default function Hero() {
                   <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
                 ))}
               </span>
-              4.6 · loved by KL
+              4.7 · loved in Shah Alam
             </span>
           </motion.div>
         </motion.div>
@@ -119,7 +119,7 @@ export default function Hero() {
 
           <div
             className="relative aspect-[4/5] overflow-hidden border border-gold/30 shadow-card"
-            style={{ clipPath: 'url(#mughalArch)' }}
+            style={{ clipPath: 'url(#arabesqArch)' }}
           >
             <motion.img
               src="/images/478508658_565552703106572_8513782673115068079_n.jpg"
@@ -152,11 +152,11 @@ export default function Hero() {
             className="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl glass px-4 py-3 shadow-card sm:-left-8"
           >
             <div className="grid h-11 w-11 place-items-center rounded-full bg-gold-grad font-display text-lg font-800 text-emerald-deep">
-              KB
+              AR
             </div>
             <div className="leading-tight">
               <p className="font-display text-sm font-700 text-cream">Signature Platter</p>
-              <p className="text-xs text-gold">Good for 2–3 · RM159</p>
+              <p className="text-xs text-gold">Lamb Mandi · from RM45</p>
             </div>
           </motion.div>
         </motion.div>
