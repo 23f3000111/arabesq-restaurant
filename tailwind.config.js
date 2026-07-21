@@ -4,45 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Royal Mughal palette
-        night: '#06120F',
-        teal: '#0A2622',
+        night: '#120D08',
+        teal: '#1C140D',
         emerald: {
-          DEFAULT: '#0E3B2E',
-          deep: '#09241B',
-          light: '#155943',
+          DEFAULT: '#2A1F14',
+          deep: '#160F09',
+          light: '#3A2B1B',
         },
         gold: {
-          DEFAULT: '#D4AF37',
-          light: '#EBCB6B',
+          DEFAULT: '#C79A3E',
+          light: '#E4C36A',
           soft: '#F0D98A',
-          dark: '#A8842A',
+          dark: '#8C6B24',
         },
-        cream: '#F5ECD7',
+        cream: '#F4EEE2',
         crimson: {
-          DEFAULT: '#C1121F',
-          light: '#E23A3A',
-          dark: '#8E0D17',
+          DEFAULT: '#B0532B',
+          light: '#C86B3E',
+          dark: '#7E3A1C',
         },
         saffron: '#E8A317',
-
-        // --- Ember & Smoke (modern grill-house) palette ---
-        char: '#141110',
-        coal: '#1E1A17',
-        ash: '#2B2521',
-        smoke: { DEFAULT: '#A8A099', dim: '#6F675F' },
-        bone: { DEFAULT: '#F4EFE9', dim: '#CFC8BF' },
-        ember: { DEFAULT: '#FF6B2C', dark: '#D7401E' },
-        amber: { DEFAULT: '#F5A524', light: '#FFC25E' },
       },
       fontFamily: {
         display: ['Cinzel', 'serif'],
         script: ['"Cormorant Garamond"', 'serif'],
         sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // Ember & Smoke
-        anton: ['Anton', 'Impact', 'sans-serif'],
-        grotesk: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+        arabic: ['Amiri', 'serif'],
       },
       fontWeight: {
         400: '400',
@@ -59,9 +46,9 @@ export default {
         glow: '0 0 60px -12px rgba(232,163,23,0.5)',
       },
       backgroundImage: {
-        'gold-grad': 'linear-gradient(135deg, #F0D98A 0%, #D4AF37 45%, #A8842A 100%)',
-        'emerald-grad': 'linear-gradient(160deg, #0E3B2E 0%, #0A2622 60%, #06120F 100%)',
-        'radial-gold': 'radial-gradient(circle at 50% 0%, rgba(212,175,55,0.18), transparent 60%)',
+        'gold-grad': 'linear-gradient(135deg, #F0D98A 0%, #C79A3E 45%, #8C6B24 100%)',
+        'emerald-grad': 'linear-gradient(160deg, #2A1F14 0%, #1C140D 60%, #120D08 100%)',
+        'radial-gold': 'radial-gradient(circle at 50% 0%, rgba(199,154,62,0.18), transparent 60%)',
       },
       keyframes: {
         shimmer: {
