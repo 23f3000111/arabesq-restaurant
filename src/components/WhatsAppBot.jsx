@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useCart } from '../context/CartContext.jsx'
 import { BRAND } from '../data/info.js'
 
 function WAGlyph({ size = 26 }) {
@@ -12,308 +11,57 @@ function WAGlyph({ size = 26 }) {
   )
 }
 
-const FLOW = {
-  start: {
-    bot: [
-      'Assalamu alaikum! 👋 Welcome to Arabesq — authentic Arabian cuisine in Shah Alam.',
-      'How can I help you today?',
-    ],
-    options: [
-      { label: '🍽️ View Menu', next: 'menu' },
-      { label: '🛒 Order food', next: 'order' },
-      { label: '📅 Book a table', next: 'reserve' },
-      { label: '📍 Location & hours', next: 'location' },
-      { label: '💬 Chat on WhatsApp', act: 'whatsapp' },
-    ],
-  },
-  menu: {
-    bot: [
-      'Great choice! Our menu spans mandi, charcoal mashawi, shawarma, mezze & desserts. 😋',
-      'Want me to take you there?',
-    ],
-    options: [
-      { label: 'Show me the menu', act: 'scroll:#menu' },
-      { label: 'What’s popular?', next: 'popular' },
-      { label: '⬅ Back', next: 'start' },
-    ],
-  },
-  popular: {
-    bot: [
-      'Our bestsellers 🌟',
-      '• Lamb Mandi — RM45\n• Mixed Grill Platter — RM89\n• Chicken Shawarma Wrap — RM12\n• Hummus — RM12\n• Kunafa — RM16',
-    ],
-    options: [
-      { label: 'Take me to the menu', act: 'scroll:#menu' },
-      { label: '⬅ Back', next: 'menu' },
-    ],
-  },
-  order: {
-    bot: [
-      'Ordering is easy 🛒',
-      'Add dishes to your cart from the menu, then checkout — your order is sent straight to us on WhatsApp to confirm.',
-    ],
-    options: [
-      { label: 'Start my order', act: 'scroll:#menu' },
-      { label: 'Open my cart', act: 'cart' },
-      { label: '⬅ Back', next: 'start' },
-    ],
-  },
-  reserve: {
-    bot: ['Happy to host you! 🍽️', 'You can book a table in a few taps — pick a date, time & party size.'],
-    options: [
-      { label: 'Book a table', act: 'scroll:#reserve' },
-      { label: '⬅ Back', next: 'start' },
-    ],
-  },
-  location: {
-    bot: [
-      '📍 We\'re at Jalan Kristal, Seksyen 7, Shah Alam, Selangor.',
-      '🕚 Open daily 11:00 AM – 12:00 AM.\n☎ +60 XX-XXX XXXX',
-    ],
-    options: [
-      { label: 'Open in Maps', act: 'maps', next: 'more' },
-      { label: 'Call us', act: 'call', next: 'more' },
-      { label: '⬅ Back', next: 'start' },
-    ],
-  },
-  more: {
-    bot: ['Anything else I can help with? 😊'],
-    options: [
-      { label: '🍽️ View Menu', next: 'menu' },
-      { label: '📅 Book a table', next: 'reserve' },
-      { label: '🔁 Start over', next: 'start' },
-    ],
-  },
-}
+const WA_TEXT = encodeURIComponent(
+  "Assalamualaikum Arabesq! 👋 I'd like to place an order / ask about your menu."
+)
 
-let idc = 0
-const uid = () => ++idc
-
+// Simple "Let's chat" launcher — one tap opens WhatsApp directly.
 export default function WhatsAppBot() {
-  const { openCart } = useCart()
-  const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState([])
-  const [options, setOptions] = useState([])
-  const [typing, setTyping] = useState(false)
   const [nudge, setNudge] = useState(false)
-  const timers = useRef([])
-  const bodyRef = useRef(null)
-  const started = useRef(false)
 
-  const clearTimers = () => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-  }
-
-  const goToNode = useCallback((nodeId) => {
-    const node = FLOW[nodeId]
-    if (!node) return
-    setOptions([])
-    setTyping(true)
-    let delay = 500
-    node.bot.forEach((text, idx) => {
-      const t = setTimeout(() => {
-        setMessages((m) => [...m, { id: uid(), from: 'bot', text }])
-        if (idx === node.bot.length - 1) {
-          setTyping(false)
-          setOptions(node.options)
-        }
-      }, delay)
-      timers.current.push(t)
-      delay += 650 + Math.min(text.length * 12, 900)
-    })
-  }, [])
-
-  // init once when first opened
-  useEffect(() => {
-    if (open && !started.current) {
-      started.current = true
-      goToNode('start')
-    }
-  }, [open, goToNode])
-
-  // autoscroll
-  useEffect(() => {
-    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' })
-  }, [messages, typing, options])
-
-  // attention nudge after a few seconds
   useEffect(() => {
     const t = setTimeout(() => setNudge(true), 4500)
     return () => clearTimeout(t)
   }, [])
 
-  const runAct = (act) => {
-    if (act === 'whatsapp') window.open(`https://wa.me/${BRAND.whatsapp}`, '_blank', 'noopener')
-    else if (act === 'maps') window.open(BRAND.mapsLink, '_blank', 'noopener')
-    else if (act === 'call') window.location.href = `tel:${BRAND.phoneTel}`
-    else if (act === 'cart') {
-      setOpen(false)
-      openCart()
-    } else if (act.startsWith('scroll:')) {
-      const sel = act.split(':')[1]
-      setOpen(false)
-      setTimeout(() => document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' }), 280)
-    }
+  const openWhatsApp = () => {
+    window.open(`https://wa.me/${BRAND.whatsapp}?text=${WA_TEXT}`, '_blank', 'noopener')
   }
-
-  const choose = (opt) => {
-    setMessages((m) => [...m, { id: uid(), from: 'user', text: opt.label }])
-    setOptions([])
-    if (opt.act) runAct(opt.act)
-    if (opt.next) {
-      const t = setTimeout(() => goToNode(opt.next), 350)
-      timers.current.push(t)
-    }
-  }
-
-  const toggle = () => {
-    setNudge(false)
-    setOpen((v) => {
-      if (v) clearTimers()
-      return !v
-    })
-  }
-
-  useEffect(() => () => clearTimers(), [])
 
   return (
-    <>
-      {/* Launcher */}
-      <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
-        <AnimatePresence>
-          {nudge && !open && (
-            <motion.button
-              initial={{ opacity: 0, y: 10, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              onClick={toggle}
-              className="max-w-[210px] rounded-2xl rounded-br-sm bg-white px-4 py-2.5 text-left text-sm text-emerald-deep shadow-card"
-            >
-              <span className="font-600">Arabesq</span> · Hungry? Tap to order or ask us anything 🍽️
-            </motion.button>
-          )}
-        </AnimatePresence>
-
-        <motion.button
-          onClick={toggle}
-          whileTap={{ scale: 0.9 }}
-          aria-label="Open Arabesq chat"
-          className="relative grid h-16 w-16 place-items-center rounded-full text-white shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)]"
-          style={{ background: 'linear-gradient(145deg,#25D366,#128C7E)' }}
-        >
-          {!open && (
-            <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" />
-          )}
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
-                <X size={26} />
-              </motion.span>
-            ) : (
-              <motion.span key="w" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }}>
-                <WAGlyph />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
-      </div>
-
-      {/* Chat panel */}
+    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3">
       <AnimatePresence>
-        {open && (
+        {nudge && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-            className="fixed bottom-24 right-3 z-[60] flex h-[560px] max-h-[78vh] w-[calc(100vw-1.5rem)] max-w-[380px] flex-col overflow-hidden rounded-3xl border border-black/10 shadow-card sm:right-5"
-            role="dialog"
-            aria-label="Arabesq chat"
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="flex items-center gap-2 rounded-2xl rounded-br-sm bg-white px-4 py-2.5 text-sm text-emerald-deep shadow-card"
           >
-            {/* header */}
-            <div className="flex items-center gap-3 px-4 py-3 text-white" style={{ background: 'linear-gradient(145deg,#128C7E,#075E54)' }}>
-              <div className="relative">
-                <img src="images/logo.jpg" alt="" className="h-10 w-10 rounded-full border-2 border-white/30 object-cover" />
-                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#075E54] bg-[#25D366]" />
-              </div>
-              <div className="flex-1 leading-tight">
-                <p className="font-600">Arabesq Restaurant</p>
-                <p className="text-xs text-white/75">Typically replies instantly</p>
-              </div>
-              <button onClick={toggle} aria-label="Close chat" className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/15">
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* body */}
-            <div
-              ref={bodyRef}
-              className="flex-1 space-y-2 overflow-y-auto px-3 py-4"
-              style={{
-                background:
-                  '#ECE5DD url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'40\' height=\'40\'%3E%3Cpath d=\'M0 0h40v40H0z\' fill=\'%23ECE5DD\'/%3E%3Cpath d=\'M20 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\' fill=\'%23000\' opacity=\'.025\'/%3E%3C/svg%3E")',
-              }}
+            <button onClick={openWhatsApp} className="text-left font-600">
+              Let’s chat on WhatsApp 🍽️
+            </button>
+            <button
+              onClick={() => setNudge(false)}
+              aria-label="Dismiss"
+              className="grid h-5 w-5 shrink-0 place-items-center rounded-full text-emerald-deep/50 hover:bg-black/5 hover:text-emerald-deep"
             >
-              <AnimatePresence initial={false}>
-                {messages.map((m) => (
-                  <motion.div
-                    key={m.id}
-                    initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div
-                      className={`max-w-[80%] whitespace-pre-line rounded-2xl px-3.5 py-2 text-sm shadow-sm ${
-                        m.from === 'user'
-                          ? 'rounded-br-sm bg-[#DCF8C6] text-emerald-deep'
-                          : 'rounded-bl-sm bg-white text-gray-800'
-                      }`}
-                    >
-                      {m.text}
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-
-              {typing && (
-                <div className="flex justify-start">
-                  <div className="flex gap-1 rounded-2xl rounded-bl-sm bg-white px-3.5 py-3 shadow-sm">
-                    {[0, 1, 2].map((d) => (
-                      <span
-                        key={d}
-                        className="h-2 w-2 animate-bounce rounded-full bg-gray-400"
-                        style={{ animationDelay: `${d * 0.15}s` }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* quick replies */}
-            <div className="border-t border-black/5 bg-[#F0F0F0] px-3 py-3">
-              <AnimatePresence mode="popLayout">
-                {options.length > 0 ? (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-wrap gap-2">
-                    {options.map((o) => (
-                      <button
-                        key={o.label}
-                        onClick={() => choose(o)}
-                        className="rounded-full border border-[#128C7E]/40 bg-white px-3.5 py-1.5 text-sm font-500 text-[#075E54] transition-colors hover:bg-[#128C7E] hover:text-white"
-                      >
-                        {o.label}
-                      </button>
-                    ))}
-                  </motion.div>
-                ) : (
-                  <p className="py-1.5 text-center text-xs text-gray-400">typing…</p>
-                )}
-              </AnimatePresence>
-            </div>
+              <X size={13} />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+
+      <motion.button
+        onClick={openWhatsApp}
+        whileTap={{ scale: 0.9 }}
+        aria-label="Chat with Arabesq on WhatsApp"
+        className="relative grid h-16 w-16 place-items-center rounded-full text-white shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)]"
+        style={{ background: 'linear-gradient(145deg,#25D366,#128C7E)' }}
+      >
+        <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" />
+        <WAGlyph />
+      </motion.button>
+    </div>
   )
 }

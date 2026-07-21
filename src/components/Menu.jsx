@@ -3,11 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ShoppingBag } from 'lucide-react'
 import SectionTitle from './ui/SectionTitle.jsx'
 import MenuCard from './MenuCard.jsx'
+import DishModal from './DishModal.jsx'
 import { CATEGORIES } from '../data/menu.js'
 import { useCart } from '../context/CartContext.jsx'
 
 export default function Menu() {
   const [active, setActive] = useState(CATEGORIES[0].id)
+  const [selected, setSelected] = useState(null)
   const { count, openCart } = useCart()
   const category = CATEGORIES.find((c) => c.id === active)
 
@@ -17,7 +19,7 @@ export default function Menu() {
         <SectionTitle
           kicker="The menu"
           title="Order Your Feast"
-          blurb="Build your order, add to the cart and check out in seconds — we’ll take it from there on WhatsApp."
+          blurb="Tap any dish for its story and nutrition, add to the cart and check out in seconds — we’ll take it from there on WhatsApp."
         />
 
         {/* Category tabs */}
@@ -61,11 +63,14 @@ export default function Menu() {
             className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {category.items.map((item) => (
-              <MenuCard key={item.id} item={item} />
+              <MenuCard key={item.id} item={item} onOpen={() => setSelected(item)} />
             ))}
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {/* Dish detail + nutrition pop-up */}
+      <DishModal item={selected} onClose={() => setSelected(null)} />
 
       {/* Floating "view cart" pill on mobile when items present */}
       <AnimatePresence>

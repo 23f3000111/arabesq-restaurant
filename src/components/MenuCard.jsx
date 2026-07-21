@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Plus, Check, Flame, Leaf } from 'lucide-react'
+import { Plus, Check, Flame, Leaf, Eye } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
 import { TAG_META } from '../data/menu.js'
 import { BRAND } from '../data/info.js'
@@ -24,7 +24,7 @@ function Badge({ tag }) {
   )
 }
 
-export default function MenuCard({ item }) {
+export default function MenuCard({ item, onOpen }) {
   const { add } = useCart()
   const [variant, setVariant] = useState(item.variants ? item.variants[0] : null)
   const [added, setAdded] = useState(false)
@@ -46,8 +46,13 @@ export default function MenuCard({ item }) {
       whileHover={{ y: -6 }}
       className="group relative flex flex-col overflow-hidden rounded-3xl card-surface shadow-card transition-shadow duration-300 hover:shadow-gold-lg"
     >
-      {/* media */}
-      <div className="relative h-44 overflow-hidden">
+      {/* media — click to open details + nutrition */}
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`View ${item.name} details and nutrition`}
+        className="relative block h-44 w-full overflow-hidden text-left"
+      >
         {item.image ? (
           <img
             src={item.image}
@@ -56,7 +61,7 @@ export default function MenuCard({ item }) {
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.18),transparent_60%)] text-gold/30">
+          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(199,154,62,0.18),transparent_60%)] text-gold/30">
             <ARMark size={64} />
           </div>
         )}
@@ -73,11 +78,20 @@ export default function MenuCard({ item }) {
             {item.serves}
           </span>
         )}
-      </div>
+        {/* hover hint */}
+        <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-night/70 px-3 py-1 text-[0.62rem] font-600 uppercase tracking-wide text-cream/90 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+          <Eye size={12} /> Details &amp; nutrition
+        </span>
+      </button>
 
       {/* body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-lg font-700 leading-tight text-cream">{item.name}</h3>
+        <h3
+          onClick={onOpen}
+          className="cursor-pointer font-display text-lg font-700 leading-tight text-cream transition-colors hover:text-gold"
+        >
+          {item.name}
+        </h3>
         <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-cream/65">{item.desc}</p>
 
         {/* variants */}
