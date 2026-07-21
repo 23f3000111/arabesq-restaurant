@@ -40,8 +40,8 @@ export default {
         900: '900',
       },
       boxShadow: {
-        gold: '0 0 0 1px rgba(212,175,55,0.35), 0 18px 40px -18px rgba(212,175,55,0.55)',
-        'gold-lg': '0 0 40px -8px rgba(212,175,55,0.45)',
+        gold: '0 0 0 1px rgba(199,154,62,0.35), 0 18px 40px -18px rgba(199,154,62,0.55)',
+        'gold-lg': '0 0 40px -8px rgba(199,154,62,0.45)',
         card: '0 24px 60px -28px rgba(0,0,0,0.75)',
         glow: '0 0 60px -12px rgba(232,163,23,0.5)',
       },
