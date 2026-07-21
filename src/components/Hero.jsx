@@ -56,8 +56,8 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.75 }}
             className="mt-6 max-w-xl font-sans text-base leading-relaxed text-cream/75 sm:text-lg"
           >
-            100% original recipes, traditional spices and breads freshly baked in the tandoor — from
-            charcoal-kissed BBQ to slow-simmered nihari. Order online or book your table.
+            100% original recipes, traditional spices and Arabic bread baked fresh — from
+            charcoal-kissed mashawi to slow-simmered lamb haneeth. Order online or book your table.
           </motion.p>
 
           <motion.div
@@ -122,8 +122,8 @@ export default function Hero() {
             style={{ clipPath: 'url(#mughalArch)' }}
           >
             <motion.img
-              src="/images/bbq-platter.jpg"
-              alt="Khan Baba char-grilled BBQ platter"
+              src="/images/478508658_565552703106572_8513782673115068079_n.jpg"
+              alt="Arabesq charcoal mixed grill platter, fresh off the coals"
               style={{ y: imgY }}
               className="h-[115%] w-full object-cover"
             />

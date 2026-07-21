@@ -1,37 +1,37 @@
 export const TESTIMONIALS = [
   {
-    name: 'Ayesha R.',
-    location: 'Bukit Damansara',
+    name: 'Nurul A.',
+    location: 'Seksyen 7, Shah Alam',
     rating: 5,
     quote:
-      'The nihari tastes exactly like home. Slow-cooked, deeply spiced and the naan comes out hot from the tandoor. Easily the most authentic Pakistani food in KL.',
+      'The lamb mandi is incredible — the rice is so fragrant and the meat just falls apart. Finally authentic Arabic food close to home.',
+  },
+  {
+    name: 'Aiman R.',
+    location: 'Setia Alam',
+    rating: 5,
+    quote:
+      'Ordered the mixed grill platter for the family. Everything was smoky and fresh, and the garlic sauce is dangerously good. We cleared the whole board.',
+  },
+  {
+    name: 'Sofea K.',
+    location: 'Kota Kemuning',
+    rating: 5,
+    quote:
+      'Their hummus and mutabbal are the real deal, and the kunafa is the best I have had in Shah Alam. Warm service too.',
   },
   {
     name: 'Daniel Tan',
-    location: 'Mont Kiara',
-    rating: 5,
-    quote:
-      'Ordered the Khan Baba BBQ Platter for four of us — the lamb chops were unreal. Charcoal flavour all the way through. We finished everything.',
-  },
-  {
-    name: 'Fatima K.',
-    location: 'TTDI',
-    rating: 5,
-    quote:
-      'Butter chicken and mango lassi are my weekly ritual now. Service is warm, portions are generous and the set lunch is an absolute steal.',
-  },
-  {
-    name: 'Imran S.',
-    location: 'Kuala Lumpur',
+    location: 'Subang Jaya',
     rating: 4,
     quote:
-      'Proper chappali kebab — coarse, smoky and spiced right. Reminds me of Peshawar. The biryani is fragrant without being oily.',
+      'Great chicken shawarma wrap — generous and well seasoned. The mint lemonade is so refreshing. Will be back to try the haneeth.',
   },
   {
-    name: 'Sarah Lim',
-    location: 'Damansara Heights',
+    name: 'Farah I.',
+    location: 'i-City, Shah Alam',
     rating: 5,
     quote:
-      'Booked a table for a birthday and they looked after us beautifully. The haleem and sheer khurma were the stars. Coming back for Ramadan.',
+      'We had Arabesq cater a family kenduri. The mandi and grilled platters were a hit with everyone. Smooth, professional and delicious.',
   },
 ]

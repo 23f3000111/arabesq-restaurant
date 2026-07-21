@@ -21,7 +21,7 @@ export const CATEGORIES = [
     kicker: 'from the coals',
     blurb: 'Marinated and finished over live charcoal — the heart of Arabian grill.',
     items: [
-      { id: 'gr-mixed-grill', name: 'Mixed Grill Platter', desc: 'Shish taouk, lamb kofta, shish kebab & grilled chicken with rice, bread & sauces. Good for 2–3.', price: 89, tags: ['bestseller', 'chef'], serves: '2–3 pax' },
+      { id: 'gr-mixed-grill', name: 'Mixed Grill Platter', desc: 'Shish taouk, lamb kofta, shish kebab & grilled chicken with rice, bread & sauces. Good for 2–3.', price: 89, tags: ['bestseller', 'chef'], serves: '2–3 pax', image: '/images/478508658_565552703106572_8513782673115068079_n.jpg' },
       { id: 'gr-shish-taouk', name: 'Shish Taouk', desc: 'Char-grilled marinated chicken skewers, tender and smoky. 3 skewers.', price: 28, tags: ['popular'] },
       { id: 'gr-lamb-kofta', name: 'Lamb Kofta', desc: 'Minced lamb seasoned with herbs & spices, grilled on skewers.', price: 26, tags: ['spicy'] },
       { id: 'gr-shish-kebab', name: 'Lamb Shish Kebab', desc: 'Cubed lamb marinated overnight & charcoal-grilled. 3 skewers.', price: 32, tags: [] },
@@ -34,7 +34,7 @@ export const CATEGORIES = [
     kicker: 'street-style',
     blurb: 'Thin-sliced, spit-roasted meat wrapped fresh with garlic sauce & pickles.',
     items: [
-      { id: 'sh-chicken-wrap', name: 'Chicken Shawarma Wrap', desc: 'Spit-roasted chicken, garlic sauce & pickles in warm Arabic bread.', price: 12, tags: ['bestseller'] },
+      { id: 'sh-chicken-wrap', name: 'Chicken Shawarma Wrap', desc: 'Spit-roasted chicken, garlic sauce & pickles in warm Arabic bread.', price: 12, tags: ['bestseller'], image: '/images/695263019_917180321277140_6079842796329883055_n.jpg' },
       { id: 'sh-beef-wrap', name: 'Beef Shawarma Wrap', desc: 'Marinated beef shawarma with tahini, pickles & fresh vegetables.', price: 14, tags: ['popular'] },
       { id: 'sh-plate', name: 'Shawarma Plate', desc: 'Generous shawarma over fries or rice with salad & two sauces.', price: 22, tags: [] },
       { id: 'sh-mixed-wrap', name: 'Arabic Mixed Wrap', desc: 'Chicken & beef shawarma combined with house sauces.', price: 15, tags: ['spicy'] },
@@ -46,7 +46,7 @@ export const CATEGORIES = [
     kicker: 'to begin',
     blurb: 'Cold and hot mezze to share — the traditional Arabian opening.',
     items: [
-      { id: 'mz-hummus', name: 'Hummus', desc: 'Creamy chickpea & tahini dip finished with olive oil. Served with bread.', price: 12, tags: ['veg', 'popular'] },
+      { id: 'mz-hummus', name: 'Hummus', desc: 'Creamy chickpea & tahini dip finished with olive oil. Served with bread.', price: 12, tags: ['veg', 'popular'], image: '/images/476835594_562003826794793_6465724424720270589_n.jpg' },
       { id: 'mz-mutabbal', name: 'Mutabbal', desc: 'Smoky char-grilled eggplant blended with tahini & garlic.', price: 13, tags: ['veg'] },
       { id: 'mz-falafel', name: 'Falafel', desc: 'Crisp fried chickpea patties with tahini sauce. 6 pcs.', price: 10, tags: ['veg'] },
       { id: 'mz-fattoush', name: 'Fattoush', desc: 'Crisp salad with sumac, herbs & toasted bread in lemon dressing.', price: 12, tags: ['veg'] },
@@ -61,7 +61,7 @@ export const CATEGORIES = [
     kicker: 'slow-cooked',
     blurb: 'Deeply spiced Arabian stews simmered the traditional way.',
     items: [
-      { id: 'st-lamb-haneeth', name: 'Lamb Haneeth', desc: 'Yemeni-style lamb slow-cooked until it falls off the bone, served with rice.', price: 42, tags: ['chef'] },
+      { id: 'st-lamb-haneeth', name: 'Lamb Haneeth', desc: 'Yemeni-style lamb slow-cooked until it falls off the bone, served with rice.', price: 42, tags: ['chef'], image: '/images/476013390_562009056794270_848557564565464181_n.jpg' },
       { id: 'st-marag', name: 'Marag (Arabic Lamb Soup)', desc: 'Aromatic clear lamb broth with warm spices — comforting and rich.', price: 18, tags: ['popular'] },
       { id: 'st-madfoon', name: 'Madfoon', desc: 'Buried, slow-roasted spiced meat over fragrant rice.', price: 40, tags: [] },
     ],

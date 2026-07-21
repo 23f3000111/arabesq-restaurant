@@ -28,7 +28,7 @@ const FLOW = {
   },
   menu: {
     bot: [
-      'Great choice! Our menu spans charcoal BBQ, biryani, nihari, curries, rolls & desserts. 😋',
+      'Great choice! Our menu spans mandi, charcoal mashawi, shawarma, mezze & desserts. 😋',
       'Want me to take you there?',
     ],
     options: [

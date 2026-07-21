@@ -29,10 +29,10 @@ export default function About() {
           className="relative"
         >
           <div className="overflow-hidden rounded-[2rem] border border-gold/25 shadow-card">
-            <img src="/images/buffet.jpg" alt="A lavish Pakistani spread at Khan Baba" className="h-[26rem] w-full object-cover" />
+            <img src="/images/557738690_745821945079646_376401070371579309_n.jpg" alt="A generous spread of Arabic dishes shared with family at Arabesq" className="h-[26rem] w-full object-cover" />
           </div>
           <div className="absolute -bottom-8 -right-2 hidden w-44 overflow-hidden rounded-2xl border-2 border-gold/40 shadow-card sm:block">
-            <img src="/images/nihari.jpg" alt="Slow-cooked nihari" className="h-32 w-full object-cover" />
+            <img src="/images/476013390_562009056794270_848557564565464181_n.jpg" alt="Slow-cooked lamb haneeth, falling off the bone" className="h-32 w-full object-cover" />
           </div>
           <div className="absolute -left-5 -top-6 hidden h-24 w-24 rotate-3 items-center justify-center rounded-2xl bg-gold-grad text-center font-display font-800 text-emerald-deep shadow-gold-lg sm:flex">
             <span className="leading-tight">
