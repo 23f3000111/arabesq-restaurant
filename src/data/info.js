@@ -1,35 +1,36 @@
-// Real Khan Baba brand data — single source of truth.
+// Arabesq brand data — single source of truth.
+// NOTE: phone, hours and exact street are PLACEHOLDERS — confirm with the owner.
 export const BRAND = {
-  name: 'Khan Baba',
-  tagline: 'Pakistani Cuisine',
-  positioning: '100% Original Pakistani cuisine — traditional spices, ingredients & cooking techniques.',
+  name: 'Arabesq',
+  tagline: 'Restaurant & Catering',
+  arabicTagline: 'أصل المذاق العربي',
+  positioning: 'Authentic Arabic & Middle-Eastern cuisine — mandi, charcoal mashawi, shawarma and mezze, made the traditional way.',
   story:
-    'Come fulfil your gastronomic hungers with lavishly prepared food, fragrant rice and breads freshly baked in the tandoor. From charcoal-kissed BBQ to slow-simmered nihari, every dish carries the soul of the subcontinent — served in the heart of Kuala Lumpur.',
-  phoneDisplay: '+60 17-673 9409',
-  phoneTel: '+60176739409',
-  whatsapp: '60176739409', // wa.me format
-  addressLine1: '3-G, Glo Damansara',
-  addressLine2: 'Taman Tun Dr Ismail (TTDI)',
-  addressLine3: '60000 Kuala Lumpur, Malaysia',
-  addressFull: '3-G, Glo Damansara, Taman Tun Dr Ismail, 60000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia',
+    'Arabesq brings the warmth of Arabian hospitality to Shah Alam. From fragrant lamb mandi slow-cooked over aromatic rice to charcoal-kissed mashawi, creamy hummus and freshly baked Arabic bread — every dish carries the true taste of the Middle East. Dine in, take away, or let us cater your next gathering.',
+  phoneDisplay: '+60 XX-XXX XXXX',       // PLACEHOLDER — confirm
+  phoneTel: '+60000000000',              // PLACEHOLDER — confirm
+  whatsapp: '60000000000',               // PLACEHOLDER — confirm (wa.me format)
+  addressLine1: 'Jalan Kristal, Seksyen 7',
+  addressLine2: '40000 Shah Alam',
+  addressLine3: 'Selangor, Malaysia',
+  addressFull: 'Jalan Kristal, Seksyen 7, 40000 Shah Alam, Selangor, Malaysia',
   hours: [
-    { day: 'Monday – Friday', time: '11:00 AM – 11:00 PM' },
-    { day: 'Saturday – Sunday', time: '11:00 AM – 12:00 AM' },
+    { day: 'Monday – Sunday', time: '11:00 AM – 12:00 AM' }, // PLACEHOLDER — confirm
   ],
-  setLunch: 'Set Lunch · Mon–Fri · 12:00–3:00 PM',
+  setLunch: 'Family Feast · available all day',
   currency: 'RM',
   social: {
-    facebook: 'https://www.facebook.com/KHANBABARESTAURANTPAKISTANICUISINE/',
-    instagram: 'https://www.instagram.com/khan_baba_pakistani_cuisine/',
+    facebook: 'https://www.facebook.com/profile.php?id=100089555404236',
+    instagram: 'https://www.instagram.com/arabesq_shahalam/',
   },
   mapsEmbed:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4832.487058880918!2d101.62721115146108!3d3.1318981101771697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc53f0b719e125%3A0x3986440e16c81dab!2sKhan%20Baba%20Restaurant%20Pakistani%20Cuisine!5e1!3m2!1sen!2sin!4v1781764333333!5m2!1sen!2sin',
-  mapsLink: 'https://www.google.com/maps/place/Khan+Baba+Restaurant+Pakistani+Cuisine',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.7488907408733!2d101.485165!3d3.0747812999999993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc53cb231c5943%3A0x519791e6dfb653db!2sArabesq%20Restaurant%20Shah%20Alam!5e1!3m2!1sen!2sin!4v1784602841172!5m2!1sen!2sin',
+  mapsLink: 'https://www.google.com/maps/place/Arabesq+Restaurant+Shah+Alam',
 }
 
 export const STATS = [
-  { value: 100, suffix: '%', label: 'Original Recipes' },
-  { value: 60, suffix: '+', label: 'Dishes on the Menu' },
-  { value: 12, suffix: 'k+', label: 'Happy Guests Served' },
-  { value: 4.6, suffix: '★', label: 'Average Guest Rating', decimals: 1 },
+  { value: 100, suffix: '%', label: 'Halal Kitchen' },
+  { value: 50, suffix: '+', label: 'Dishes on the Menu' },
+  { value: 8, suffix: 'k+', label: 'Happy Guests Served' },
+  { value: 4.7, suffix: '★', label: 'Average Guest Rating', decimals: 1 },
 ]
