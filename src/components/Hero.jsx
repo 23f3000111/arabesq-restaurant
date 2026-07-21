@@ -122,7 +122,7 @@ export default function Hero() {
             style={{ clipPath: 'url(#arabesqArch)' }}
           >
             <motion.img
-              src="/images/478508658_565552703106572_8513782673115068079_n.jpg"
+              src="images/478508658_565552703106572_8513782673115068079_n.jpg"
               alt="Arabesq charcoal mixed grill platter, fresh off the coals"
               style={{ y: imgY }}
               className="h-[115%] w-full object-cover"

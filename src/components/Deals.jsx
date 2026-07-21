@@ -62,7 +62,7 @@ export default function Deals() {
             {/* Ramadan / second offer card */}
             <div className="relative">
               <div className="overflow-hidden rounded-3xl border border-gold/25">
-                <img src="/images/479720624_567136962948146_2279499599582474830_n.jpg" alt="Charcoal-grilled chicken, part of the Arabesq Family Feast" className="h-64 w-full object-cover lg:h-72" />
+                <img src="images/479720624_567136962948146_2279499599582474830_n.jpg" alt="Charcoal-grilled chicken, part of the Arabesq Family Feast" className="h-64 w-full object-cover lg:h-72" />
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6">
                   <p className="font-script text-xl italic text-gold">for your events</p>

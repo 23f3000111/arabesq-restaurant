@@ -234,7 +234,7 @@ export default function WhatsAppBot() {
             {/* header */}
             <div className="flex items-center gap-3 px-4 py-3 text-white" style={{ background: 'linear-gradient(145deg,#128C7E,#075E54)' }}>
               <div className="relative">
-                <img src="/images/logo.jpg" alt="" className="h-10 w-10 rounded-full border-2 border-white/30 object-cover" />
+                <img src="images/logo.jpg" alt="" className="h-10 w-10 rounded-full border-2 border-white/30 object-cover" />
                 <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#075E54] bg-[#25D366]" />
               </div>
               <div className="flex-1 leading-tight">

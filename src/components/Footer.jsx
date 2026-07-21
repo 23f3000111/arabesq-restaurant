@@ -22,7 +22,7 @@ export default function Footer() {
           {/* brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3">
-              <img src="/images/logo.jpg" alt="Arabesq logo" className="h-12 w-12 rounded-full border border-gold/40 object-cover" />
+              <img src="images/logo.jpg" alt="Arabesq logo" className="h-12 w-12 rounded-full border border-gold/40 object-cover" />
               <span className="leading-none">
                 <span className="block font-display text-lg font-700 tracking-[0.2em] text-gold-grad">ARABESQ</span>
                 <span className="block text-[0.55rem] uppercase tracking-[0.4em] text-cream/60">Restaurant & Catering</span>

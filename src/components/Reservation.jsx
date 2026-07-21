@@ -47,7 +47,7 @@ export default function Reservation() {
         <div className="overflow-hidden rounded-[2rem] border border-gold/25 shadow-card lg:grid lg:grid-cols-2">
           {/* image side */}
           <div className="relative hidden lg:block">
-            <img src="/images/514267236_745822095079631_71514189020198704_n.jpg" alt="Guests celebrating together in Arabesq's dining room" className="h-full w-full object-cover" />
+            <img src="images/514267236_745822095079631_71514189020198704_n.jpg" alt="Guests celebrating together in Arabesq's dining room" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-teal/40 to-teal/95" />
             <div className="absolute bottom-0 p-10">
               <p className="font-script text-2xl italic text-gold">an evening to remember</p>

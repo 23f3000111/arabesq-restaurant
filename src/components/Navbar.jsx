@@ -41,7 +41,7 @@ export default function Navbar() {
         {/* Brand */}
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3">
           <img
-            src="/images/logo.jpg"
+            src="images/logo.jpg"
             alt="Arabesq logo"
             className="h-11 w-11 rounded-full border border-gold/40 object-cover shadow-gold-lg"
           />
