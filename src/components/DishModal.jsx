@@ -8,7 +8,7 @@ import { ARMark } from './ui/Ornaments.jsx'
 
 const badgeStyles = {
   gold: 'bg-gold/90 text-emerald-deep',
-  crimson: 'bg-crimson text-cream',
+  crimson: 'bg-crimson text-white',
   spicy: 'bg-saffron/90 text-emerald-deep',
   veg: 'bg-emerald-light/90 text-cream',
 }
@@ -66,7 +66,7 @@ export default function DishModal({ item, onClose }) {
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-night/70 text-cream shadow-md backdrop-blur transition-colors hover:bg-night hover:text-gold"
+              className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-night/70 text-white shadow-md backdrop-blur transition-colors hover:bg-night hover:text-gold"
             >
               <X size={18} />
             </button>
@@ -100,7 +100,7 @@ export default function DishModal({ item, onClose }) {
                     })}
                   </div>
                 )}
-                <h3 className="font-display text-2xl font-800 leading-tight text-cream sm:text-3xl">{item.name}</h3>
+                <h3 className="font-display text-2xl font-800 leading-tight text-white sm:text-3xl">{item.name}</h3>
               </div>
             </div>
 
@@ -136,7 +136,7 @@ export default function DishModal({ item, onClose }) {
                       { label: 'Carbs', value: nutri.carbs },
                       { label: 'Fat', value: nutri.fat },
                     ].map((n) => (
-                      <div key={n.label} className="rounded-2xl border border-gold/15 bg-emerald-deep/50 p-3 text-center">
+                      <div key={n.label} className="rounded-2xl border border-gold/15 bg-gold/10 p-3 text-center">
                         <div className="font-display text-lg font-700 leading-none text-cream">{n.value}</div>
                         <div className="mt-1 text-[10px] uppercase tracking-wider text-cream/55">{n.label}</div>
                       </div>

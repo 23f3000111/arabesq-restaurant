@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import Loader from './components/Loader.jsx'
 import Navbar from './components/Navbar.jsx'
@@ -34,6 +35,7 @@ export default function App() {
   }, [loading])
 
   return (
+    <ThemeProvider>
     <CartProvider>
       <AnimatePresence>{loading && <Loader key="loader" />}</AnimatePresence>
 
@@ -57,5 +59,6 @@ export default function App() {
       <Checkout />
       <WhatsAppBot />
     </CartProvider>
+    </ThemeProvider>
   )
 }

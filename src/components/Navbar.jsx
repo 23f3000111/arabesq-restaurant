@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, Menu as MenuIcon, X } from 'lucide-react'
+import { ShoppingBag, Menu as MenuIcon, X, Sun, Moon } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
+import { useTheme } from '../context/ThemeContext.jsx'
 
 const LINKS = [
   { label: 'Menu', href: '#menu' },
@@ -10,6 +11,32 @@ const LINKS = [
   { label: 'Reserve', href: '#reserve' },
   { label: 'Visit', href: '#visit' },
 ]
+
+function ThemeToggle({ className = '' }) {
+  const { theme, toggle } = useTheme()
+  const isDark = theme !== 'light'
+  return (
+    <button
+      onClick={toggle}
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={isDark ? 'Light theme' : 'Dark theme'}
+      className={`grid h-11 w-11 place-items-center rounded-full border border-gold/40 text-cream transition-colors hover:bg-gold/10 hover:text-gold ${className}`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={isDark ? 'sun' : 'moon'}
+          initial={{ rotate: -90, opacity: 0 }}
+          animate={{ rotate: 0, opacity: 1 }}
+          exit={{ rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="grid place-items-center"
+        >
+          {isDark ? <Sun size={18} /> : <Moon size={18} />}
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  )
+}
 
 export default function Navbar() {
   const { count, openCart } = useCart()
@@ -69,6 +96,7 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <button
             onClick={openCart}
             aria-label={`Open cart, ${count} items`}
@@ -82,7 +110,7 @@ export default function Navbar() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
-                  className="absolute -right-1 -top-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-crimson px-1 text-[0.65rem] font-700 text-cream"
+                  className="absolute -right-1 -top-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-crimson px-1 text-[0.65rem] font-700 text-white"
                 >
                   {count}
                 </motion.span>

@@ -4,26 +4,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: '#120D08',
-        teal: '#1C140D',
+        // Themed via CSS variables (RGB channels) — see src/index.css.
+        // Flip with [data-theme='light'] on <html>.
+        night: 'rgb(var(--c-night) / <alpha-value>)',
+        teal: 'rgb(var(--c-teal) / <alpha-value>)',
         emerald: {
-          DEFAULT: '#2A1F14',
-          deep: '#160F09',
-          light: '#3A2B1B',
+          DEFAULT: 'rgb(var(--c-emerald) / <alpha-value>)',
+          deep: 'rgb(var(--c-emerald-deep) / <alpha-value>)',
+          light: 'rgb(var(--c-emerald-light) / <alpha-value>)',
         },
         gold: {
-          DEFAULT: '#C79A3E',
-          light: '#E4C36A',
-          soft: '#F0D98A',
-          dark: '#8C6B24',
+          DEFAULT: 'rgb(var(--c-gold) / <alpha-value>)',
+          light: 'rgb(var(--c-gold-light) / <alpha-value>)',
+          soft: 'rgb(var(--c-gold-soft) / <alpha-value>)',
+          dark: 'rgb(var(--c-gold-dark) / <alpha-value>)',
         },
-        cream: '#F4EEE2',
+        cream: 'rgb(var(--c-cream) / <alpha-value>)',
         crimson: {
-          DEFAULT: '#B0532B',
-          light: '#C86B3E',
-          dark: '#7E3A1C',
+          DEFAULT: 'rgb(var(--c-crimson) / <alpha-value>)',
+          light: 'rgb(var(--c-crimson-light) / <alpha-value>)',
+          dark: 'rgb(var(--c-crimson-dark) / <alpha-value>)',
         },
-        saffron: '#E8A317',
+        saffron: 'rgb(var(--c-saffron) / <alpha-value>)',
       },
       fontFamily: {
         display: ['Cinzel', 'serif'],
@@ -47,7 +49,7 @@ export default {
       },
       backgroundImage: {
         'gold-grad': 'linear-gradient(135deg, #F0D98A 0%, #C79A3E 45%, #8C6B24 100%)',
-        'emerald-grad': 'linear-gradient(160deg, #2A1F14 0%, #1C140D 60%, #120D08 100%)',
+        'emerald-grad': 'var(--grad-emerald)',
         'radial-gold': 'radial-gradient(circle at 50% 0%, rgba(199,154,62,0.18), transparent 60%)',
       },
       keyframes: {

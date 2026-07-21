@@ -17,7 +17,7 @@ export default function Deals() {
           className="relative overflow-hidden rounded-[2rem] border border-gold/30 bg-emerald-grad p-8 shadow-card sm:p-12"
         >
           {/* corner discount badge */}
-          <div className="absolute -right-12 top-7 rotate-45 bg-crimson px-14 py-1.5 text-center text-xs font-700 uppercase tracking-widest text-cream shadow-lg">
+          <div className="absolute -right-12 top-7 rotate-45 bg-crimson px-14 py-1.5 text-center text-xs font-700 uppercase tracking-widest text-white shadow-lg">
             {SET_LUNCH.discount}
           </div>
           <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
@@ -66,8 +66,8 @@ export default function Deals() {
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 p-6">
                   <p className="font-script text-xl italic text-gold">for your events</p>
-                  <p className="font-display text-2xl font-700 text-cream">Arabesq Catering</p>
-                  <p className="mt-1 text-sm text-cream/75">
+                  <p className="font-display text-2xl font-700 text-white">Arabesq Catering</p>
+                  <p className="mt-1 text-sm text-white/75">
                     Weddings, kenduri & corporate events — full Arabian spreads delivered and set up.
                   </p>
                 </div>

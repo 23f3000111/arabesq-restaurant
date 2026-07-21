@@ -64,20 +64,20 @@ export default function Reservation() {
             <form onSubmit={submit} className="mt-7 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <RField label="Name" error={errors.name}>
-                  <input value={form.name} onChange={set('name')} placeholder="Your name" className="r-input" />
+                  <input value={form.name} onChange={set('name')} placeholder="Your name" className="field-input" />
                 </RField>
                 <RField label="Phone" error={errors.phone}>
-                  <input value={form.phone} onChange={set('phone')} placeholder="+60 1X-XXX XXXX" inputMode="tel" className="r-input" />
+                  <input value={form.phone} onChange={set('phone')} placeholder="+60 1X-XXX XXXX" inputMode="tel" className="field-input" />
                 </RField>
                 <RField label="Date" error={errors.date}>
-                  <input type="date" value={form.date} onChange={set('date')} className="r-input" />
+                  <input type="date" value={form.date} onChange={set('date')} className="field-input" />
                 </RField>
                 <RField label="Time">
-                  <input type="time" value={form.time} onChange={set('time')} className="r-input" />
+                  <input type="time" value={form.time} onChange={set('time')} className="field-input" />
                 </RField>
               </div>
               <RField label="Guests">
-                <select value={form.guests} onChange={set('guests')} className="r-input">
+                <select value={form.guests} onChange={set('guests')} className="field-input">
                   {['1', '2', '3', '4', '5', '6', '7', '8', '8+'].map((g) => (
                     <option key={g} value={g}>
                       {g} {g === '1' ? 'guest' : 'guests'}
@@ -86,7 +86,7 @@ export default function Reservation() {
                 </select>
               </RField>
               <RField label="Special requests (optional)">
-                <textarea value={form.notes} onChange={set('notes')} rows={2} placeholder="High chair, celebration, seating preference…" className="r-input resize-none" />
+                <textarea value={form.notes} onChange={set('notes')} rows={2} placeholder="High chair, celebration, seating preference…" className="field-input resize-none" />
               </RField>
 
               <button type="submit" className="btn-gold w-full">
@@ -109,13 +109,6 @@ export default function Reservation() {
           </div>
         </div>
       </div>
-
-      <style>{`
-        .r-input{width:100%;border-radius:0.9rem;border:1px solid rgba(245,236,215,0.15);background:rgba(6,18,15,0.55);padding:0.7rem 0.9rem;color:#f5ecd7;font-size:0.95rem;outline:none;transition:border-color .2s}
-        .r-input::placeholder{color:rgba(245,236,215,0.35)}
-        .r-input:focus{border-color:#C79A3E}
-        .r-input option{background:#1C140D}
-      `}</style>
     </section>
   )
 }

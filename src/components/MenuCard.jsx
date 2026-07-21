@@ -11,7 +11,7 @@ function Badge({ tag }) {
   if (!meta) return null
   const styles = {
     gold: 'bg-gold/90 text-emerald-deep',
-    crimson: 'bg-crimson text-cream',
+    crimson: 'bg-crimson text-white',
     spicy: 'bg-saffron/90 text-emerald-deep',
     veg: 'bg-emerald-light/90 text-cream',
   }
@@ -74,12 +74,12 @@ export default function MenuCard({ item, onOpen }) {
           </div>
         )}
         {item.serves && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-night/70 px-2.5 py-0.5 text-[0.62rem] font-600 uppercase tracking-wide text-cream/80 backdrop-blur">
+          <span className="absolute bottom-3 right-3 rounded-full bg-night/70 px-2.5 py-0.5 text-[0.62rem] font-600 uppercase tracking-wide text-white/80 backdrop-blur">
             {item.serves}
           </span>
         )}
         {/* hover hint */}
-        <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-night/70 px-3 py-1 text-[0.62rem] font-600 uppercase tracking-wide text-cream/90 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+        <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-night/70 px-3 py-1 text-[0.62rem] font-600 uppercase tracking-wide text-white/90 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
           <Eye size={12} /> Details &amp; nutrition
         </span>
       </button>

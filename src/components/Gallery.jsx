@@ -32,7 +32,7 @@ export default function Gallery() {
             >
               <img src={g.src} alt={g.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
-              <span className="absolute bottom-3 left-3 right-3 text-left font-display text-sm font-600 text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="absolute bottom-3 left-3 right-3 text-left font-display text-sm font-600 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 {g.title}
               </span>
               <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-gold opacity-0 transition-opacity group-hover:opacity-100" />

@@ -2,8 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ==========================================================================
+   Theme tokens (RGB channels so Tailwind's /alpha modifiers keep working).
+   Default = Desert Luxe (dark). [data-theme='light'] = clean ivory & ink.
+   Tokens kept dark in BOTH themes: --c-night & --c-emerald-deep are used as
+   image scrims / overlays / on-gold text, which must stay dark either way.
+   ========================================================================== */
+:root,
+:root[data-theme='dark'] {
   color-scheme: dark;
+  --c-night: 18 13 8;
+  --c-teal: 28 20 13;
+  --c-emerald: 42 31 20;
+  --c-emerald-deep: 22 15 9;
+  --c-emerald-light: 58 43 27;
+  --c-gold: 199 154 62;
+  --c-gold-light: 228 195 106;
+  --c-gold-soft: 240 217 138;
+  --c-gold-dark: 140 107 36;
+  --c-cream: 244 238 226;
+  --c-crimson: 176 83 43;
+  --c-crimson-light: 200 107 62;
+  --c-crimson-dark: 126 58 28;
+  --c-saffron: 232 163 23;
+
+  --body-bg: #120d08;
+  --body-image:
+    radial-gradient(circle at 15% -10%, rgba(199, 154, 62, 0.1), transparent 45%),
+    radial-gradient(circle at 90% 5%, rgba(58, 43, 27, 0.5), transparent 40%),
+    linear-gradient(170deg, #1c140d 0%, #120d08 55%, #160f09 100%);
+  --grad-emerald: linear-gradient(160deg, #2a1f14 0%, #1c140d 60%, #120d08 100%);
+  --glass-bg: rgba(42, 31, 20, 0.55);
+  --glass-border: rgba(199, 154, 62, 0.22);
+  --card-bg: linear-gradient(165deg, rgba(58, 43, 27, 0.35), rgba(22, 15, 9, 0.85));
+  --field: 22 15 9;
+  --scroll-track: #120d08;
+  --tex-opacity: 0.05;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-night: 18 13 8; /* stays dark — scrims/backdrops/overlays */
+  --c-teal: 255 255 255; /* elevated surface: navbar, tabs, panels, footer */
+  --c-emerald: 247 243 236; /* warm-white card surface */
+  --c-emerald-deep: 22 15 9; /* stays dark — on-gold text + image scrims */
+  --c-emerald-light: 214 196 158; /* soft tan for veg/added chips */
+  --c-gold: 168 126 42; /* deeper gold for contrast on white */
+  --c-gold-light: 199 154 62;
+  --c-gold-soft: 228 195 106;
+  --c-gold-dark: 122 92 30;
+  --c-cream: 26 22 17; /* near-black ink = primary text */
+  --c-crimson: 176 83 43;
+  --c-crimson-light: 200 107 62;
+  --c-crimson-dark: 126 58 28;
+  --c-saffron: 194 128 20;
+
+  --body-bg: #fbf8f2;
+  --body-image:
+    radial-gradient(circle at 15% -10%, rgba(168, 126, 42, 0.08), transparent 45%),
+    radial-gradient(circle at 90% 5%, rgba(214, 196, 158, 0.28), transparent 40%),
+    linear-gradient(170deg, #ffffff 0%, #faf6ee 55%, #f4eee2 100%);
+  --grad-emerald: linear-gradient(160deg, #ffffff 0%, #f7f3ec 60%, #efe7d8 100%);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(168, 126, 42, 0.25);
+  --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(247, 243, 236, 0.96));
+  --field: 255 255 255;
+  --scroll-track: #efe7d8;
+  --tex-opacity: 0.04;
 }
 
 * {
@@ -31,14 +96,12 @@ html {
 body {
   margin: 0;
   font-family: 'Poppins', system-ui, sans-serif;
-  color: #f4eee2;
-  background-color: #120d08;
-  background-image:
-    radial-gradient(circle at 15% -10%, rgba(199, 154, 62, 0.1), transparent 45%),
-    radial-gradient(circle at 90% 5%, rgba(58, 43, 27, 0.5), transparent 40%),
-    linear-gradient(170deg, #1c140d 0%, #120d08 55%, #160f09 100%);
+  color: rgb(var(--c-cream));
+  background-color: var(--body-bg);
+  background-image: var(--body-image);
   background-attachment: fixed;
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* Subtle 8-pointed arabesque star tile texture overlay */
@@ -48,12 +111,12 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.05;
+  opacity: var(--tex-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C79A3E' stroke-width='1'%3E%3Cpath d='M32 4 L39 18 L54 18 L44 30 L50 46 L32 38 L14 46 L20 30 L10 18 L25 18 Z'/%3E%3Crect x='24' y='24' width='16' height='16' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: rgba(199, 154, 62, 0.3);
+  background: rgb(var(--c-gold) / 0.3);
   color: #fff;
 }
 
@@ -63,15 +126,15 @@ body::before {
   height: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: #120d08;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#c79a3e, #8c6b24);
+  background: linear-gradient(rgb(var(--c-gold)), rgb(var(--c-gold-dark)));
   border-radius: 99px;
-  border: 2px solid #120d08;
+  border: 2px solid var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e4c36a;
+  background: rgb(var(--c-gold-light));
 }
 
 @layer components {
@@ -82,7 +145,7 @@ body::before {
     @apply mx-auto w-full max-w-[1280px];
   }
 
-  /* Gold metallic text */
+  /* Gold metallic text — same signature gradient in both themes */
   .text-gold-grad {
     background: linear-gradient(100deg, #f0d98a 0%, #c79a3e 40%, #fff4cf 55%, #c79a3e 70%, #8c6b24 100%);
     background-size: 200% auto;
@@ -106,31 +169,32 @@ body::before {
 
   /* Hairline gold border */
   .border-gold-line {
-    border: 1px solid rgba(199, 154, 62, 0.35);
+    border: 1px solid rgb(var(--c-gold) / 0.35);
   }
 
   /* Glass surface */
   .glass {
-    background: rgba(42, 31, 20, 0.55);
+    background: var(--glass-bg);
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(199, 154, 62, 0.22);
+    border: 1px solid var(--glass-border);
   }
 
-  /* Primary gold button */
+  /* Primary gold button — gold gradient reads well on light or dark */
   .btn-gold {
     @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] text-emerald-deep transition-all duration-300;
     background-image: linear-gradient(135deg, #f0d98a, #c79a3e 55%, #8c6b24);
-    box-shadow: 0 12px 30px -12px rgba(199, 154, 62, 0.7);
+    box-shadow: 0 12px 30px -12px rgb(var(--c-gold) / 0.7);
   }
   .btn-gold:hover {
-    box-shadow: 0 16px 40px -10px rgba(199, 154, 62, 0.85);
+    box-shadow: 0 16px 40px -10px rgb(var(--c-gold) / 0.85);
     filter: brightness(1.06);
   }
 
-  /* Crimson order button */
+  /* Crimson / terracotta order button — always light text */
   .btn-crimson {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] text-cream transition-all duration-300;
-    background-image: linear-gradient(135deg, #C86B3E, #B0532B 60%, #7E3A1C);
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] transition-all duration-300;
+    color: #fff;
+    background-image: linear-gradient(135deg, #c86b3e, #b0532b 60%, #7e3a1c);
     box-shadow: 0 12px 30px -12px rgba(176, 83, 43, 0.75);
   }
   .btn-crimson:hover {
@@ -141,17 +205,40 @@ body::before {
   /* Outline / ghost button */
   .btn-ghost {
     @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] text-cream/90 transition-all duration-300;
-    border: 1px solid rgba(199, 154, 62, 0.5);
+    border: 1px solid rgb(var(--c-gold) / 0.5);
   }
   .btn-ghost:hover {
-    background: rgba(199, 154, 62, 0.12);
-    border-color: rgba(199, 154, 62, 0.9);
-    color: #f4eee2;
+    background: rgb(var(--c-gold) / 0.12);
+    border-color: rgb(var(--c-gold) / 0.9);
+    color: rgb(var(--c-cream));
   }
 
   .card-surface {
-    background: linear-gradient(165deg, rgba(58, 43, 27, 0.35), rgba(22, 15, 9, 0.85));
-    border: 1px solid rgba(199, 154, 62, 0.18);
+    background: var(--card-bg);
+    border: 1px solid rgb(var(--c-gold) / 0.18);
+  }
+
+  /* Themed form fields (used by Checkout & Reservation) */
+  .field-input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(var(--c-cream) / 0.15);
+    background: rgb(var(--field));
+    padding: 0.7rem 0.9rem;
+    color: rgb(var(--c-cream));
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-input::placeholder {
+    color: rgb(var(--c-cream) / 0.4);
+  }
+  .field-input:focus {
+    border-color: rgb(var(--c-gold));
+  }
+  .field-input option {
+    background: rgb(var(--field));
+    color: rgb(var(--c-cream));
   }
 }
 
@@ -164,7 +251,7 @@ body::before {
   }
   /* visible keyboard focus */
   .focus-gold:focus-visible {
-    outline: 2px solid #e4c36a;
+    outline: 2px solid rgb(var(--c-gold-light));
     outline-offset: 3px;
   }
 }
@@ -175,7 +262,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #e4c36a;
+  outline: 2px solid rgb(var(--c-gold-light));
   outline-offset: 2px;
   border-radius: 4px;
 }

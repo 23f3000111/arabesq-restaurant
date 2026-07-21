@@ -94,22 +94,22 @@ export default function Checkout() {
                 {/* fields */}
                 <div className="mt-5 space-y-4">
                   <Field label="Name" error={errors.name}>
-                    <input value={form.name} onChange={set('name')} placeholder="Your name" className="ar-input" />
+                    <input value={form.name} onChange={set('name')} placeholder="Your name" className="field-input" />
                   </Field>
                   <Field label="Phone" error={errors.phone}>
-                    <input value={form.phone} onChange={set('phone')} placeholder="+60 1X-XXX XXXX" className="ar-input" inputMode="tel" />
+                    <input value={form.phone} onChange={set('phone')} placeholder="+60 1X-XXX XXXX" className="field-input" inputMode="tel" />
                   </Field>
                   <AnimatePresence>
                     {form.mode === 'delivery' && (
                       <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                         <Field label="Delivery address" error={errors.address}>
-                          <input value={form.address} onChange={set('address')} placeholder="Street, unit, area" className="ar-input" />
+                          <input value={form.address} onChange={set('address')} placeholder="Street, unit, area" className="field-input" />
                         </Field>
                       </motion.div>
                     )}
                   </AnimatePresence>
                   <Field label="Notes (optional)">
-                    <textarea value={form.notes} onChange={set('notes')} rows={2} placeholder="Spice level, allergies, no onions…" className="ar-input resize-none" />
+                    <textarea value={form.notes} onChange={set('notes')} rows={2} placeholder="Spice level, allergies, no onions…" className="field-input resize-none" />
                   </Field>
                 </div>
 
@@ -149,12 +149,6 @@ export default function Checkout() {
               </div>
             )}
           </motion.div>
-
-          <style>{`
-            .ar-input{width:100%;border-radius:0.9rem;border:1px solid rgba(245,236,215,0.15);background:rgba(6,18,15,0.6);padding:0.7rem 0.9rem;color:#f5ecd7;font-size:0.95rem;outline:none;transition:border-color .2s}
-            .ar-input::placeholder{color:rgba(245,236,215,0.35)}
-            .ar-input:focus{border-color:#C79A3E}
-          `}</style>
         </div>
       )}
     </AnimatePresence>

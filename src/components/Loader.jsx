@@ -12,13 +12,13 @@ export default function Loader() {
     >
       {/* Two arch "doors" that part to reveal the site */}
       <motion.div
-        className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-emerald to-night"
+        className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-emerald to-teal"
         initial={{ x: 0 }}
         exit={{ x: '-101%' }}
         transition={{ duration: 0.9, ease, delay: 0.1 }}
       />
       <motion.div
-        className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-emerald to-night"
+        className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-emerald to-teal"
         initial={{ x: 0 }}
         exit={{ x: '101%' }}
         transition={{ duration: 0.9, ease, delay: 0.1 }}

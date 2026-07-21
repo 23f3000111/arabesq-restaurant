@@ -14,7 +14,7 @@ const scrollTo = (sel) => document.querySelector(sel)?.scrollIntoView({ behavior
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-gold/15 bg-night pt-16">
+    <footer className="relative border-t border-gold/15 bg-teal pt-16">
       <div className="max-site container-px">
         <OrnamentDivider />
 
