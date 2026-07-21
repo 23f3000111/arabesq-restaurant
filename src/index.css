@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: #f5ecd7;
+  background-color: #06120f;
+  background-image:
+    radial-gradient(circle at 15% -10%, rgba(212, 175, 55, 0.1), transparent 45%),
+    radial-gradient(circle at 90% 5%, rgba(21, 89, 67, 0.45), transparent 40%),
+    linear-gradient(170deg, #0a2622 0%, #06120f 55%, #081c17 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Subtle Mughal lattice texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='1'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #06120f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#d4af37, #a8842a);
+  border-radius: 99px;
+  border: 2px solid #06120f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ebcb6b;
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+  .max-site {
+    @apply mx-auto w-full max-w-[1280px];
+  }
+
+  /* Gold metallic text */
+  .text-gold-grad {
+    background: linear-gradient(100deg, #f0d98a 0%, #d4af37 40%, #fff4cf 55%, #d4af37 70%, #a8842a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gold-shimmer {
+    background: linear-gradient(100deg, #d4af37 0%, #fff4cf 25%, #d4af37 50%, #f0d98a 75%, #d4af37 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    @apply font-script italic text-gold text-xl sm:text-2xl tracking-wide;
+  }
+
+  /* Hairline gold border */
+  .border-gold-line {
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  /* Glass surface */
+  .glass {
+    background: rgba(14, 59, 46, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+  }
+
+  /* Primary gold button */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] text-emerald-deep transition-all duration-300;
+    background-image: linear-gradient(135deg, #f0d98a, #d4af37 55%, #a8842a);
+    box-shadow: 0 12px 30px -12px rgba(212, 175, 55, 0.7);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 16px 40px -10px rgba(212, 175, 55, 0.85);
+    filter: brightness(1.06);
+  }
+
+  /* Crimson order button */
+  .btn-crimson {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] text-cream transition-all duration-300;
+    background-image: linear-gradient(135deg, #e23a3a, #c1121f 60%, #8e0d17);
+    box-shadow: 0 12px 30px -12px rgba(193, 18, 31, 0.75);
+  }
+  .btn-crimson:hover {
+    box-shadow: 0 16px 40px -8px rgba(193, 18, 31, 0.9);
+    filter: brightness(1.08);
+  }
+
+  /* Outline / ghost button */
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-sans font-semibold uppercase tracking-wider text-[0.78rem] text-cream/90 transition-all duration-300;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+  }
+  .btn-ghost:hover {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: rgba(212, 175, 55, 0.9);
+    color: #f5ecd7;
+  }
+
+  .card-surface {
+    background: linear-gradient(165deg, rgba(21, 89, 67, 0.35), rgba(9, 36, 27, 0.85));
+    border: 1px solid rgba(212, 175, 55, 0.18);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .perspective {
+    perspective: 1000px;
+  }
+  /* visible keyboard focus */
+  .focus-gold:focus-visible {
+    outline: 2px solid #ebcb6b;
+    outline-offset: 3px;
+  }
+}
+
+/* Global focus-visible for interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ebcb6b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
